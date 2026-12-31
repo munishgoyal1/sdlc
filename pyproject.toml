@@ -1,0 +1,35 @@
+[project]
+name = "sdlc"
+version = "0.1.0"
+description = "A small software-development agent harness, built from first principles"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["anthropic>=2.25,<3"]
+
+[project.scripts]
+sdlc = "sdlc.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "exercise1: read_file, fails until exercise 1 is written",
+    "exercise2: the agent loop, fails until exercise 2 is written",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
